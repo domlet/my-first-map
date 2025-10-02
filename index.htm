@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <title>My First Map Markers</title>
+  <title>My First Map With Markers</title>
   <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no">
   <link href="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.css" rel="stylesheet">
   <script src="https://api.mapbox.com/mapbox-gl-js/v3.15.0/mapbox-gl.js"></script>
@@ -11,6 +11,10 @@
     body {
       margin: 0;
       padding: 0;
+    }
+
+    img {
+      width: 200px;
     }
 
     #map {
@@ -28,9 +32,17 @@
     mapboxgl.accessToken = 'pk.eyJ1IjoiZG9tbGV0IiwiYSI6ImNsanp3a24xeDAxMjMzZGxpeDY3MWZpMXkifQ.4TIVDbum8xmIdzokCod3Ww';
     const map = new mapboxgl.Map({
       container: 'map',
-      // Choose from Mapbox's core styles, or make your own style with Mapbox Studio
+      /*
+      Choose from Mapbox's core styles, or make your own style with Mapbox Studio
+      Mapbox Outdoors: mapbox://styles/mapbox/outdoors-v12
+      Mapbox Light: mapbox://styles/mapbox/light-v11
+      Mapbox Dark: mapbox://styles/mapbox/dark-v11
+      Mapbox Satellite: mapbox://styles/mapbox/satellite-v9
+      Mapbox Satellite Streets: mapbox://styles/mapbox/satellite-streets-v12
+      Mapbox Streets: mapbox://styles/mapbox/streets-v12
+      */
       style: 'mapbox://styles/mapbox/outdoors-v12',
-      center: [-121.403732, 40.492392],
+      center: [-122.19478557952917, 37.760922361917096],
       zoom: 10
     });
 
@@ -44,18 +56,19 @@
               'type': 'Feature',
               'geometry': {
                 'type': 'Point',
-                'coordinates': [-121.415061, 40.506229],
+                'coordinates': [-122.18557031191625, 37.760767862889395],
               },
               "properties": {
-                'name': "my first popup",
-                'description': "I went camping here",
+                'name': "my first JOB",
+                'description': "I worked at Safeway",
+                'image': "img/robot.png",
               }
             },
             {
               'type': 'Feature',
               'geometry': {
                 'type': 'Point',
-                'coordinates': [-121.505184, 40.488084],
+                'coordinates': [-122.19478557952917, 37.760922361917096],
               },
               "properties": {
                 'name': "my 2nd popup",
@@ -87,23 +100,24 @@
         },
         'filter': ['==', '$type', 'Point']
       });
-    });
 
-    map.addInteraction('popup', {
-      type: 'click',
-      target: { layerId: 'my-places' },
-      handler: (e) => {
-        // Copy coordinates array.
-        const coordinates = e.feature.geometry.coordinates.slice();
-        const name = e.feature.properties.name;
-        const description = e.feature.properties.description;
+      // add popup on click
+      map.addInteraction('popup', {
+        type: 'click',
+        target: { layerId: 'my-places' },
+        handler: (e) => {
+          const coordinates = e.feature.geometry.coordinates.slice();
+          const name = e.feature.properties.name;
+          const description = e.feature.properties.description;
+          // const image = e.feature.properties.image;
 
-        new mapboxgl.Popup()
-          .setLngLat(coordinates)
-          .setHTML("<br><strong>" + name + "</strong><br/>" + description)
-          .addTo(map);
-      }
-    });
+          new mapboxgl.Popup()
+            .setLngLat(coordinates)
+            .setHTML("<strong>" + name + "</strong><br/>" + description)
+            // .setHTML("<img src='" + image + "'><br><strong>" + name + "</strong><br/>" + description)
+            .addTo(map);
+        }
+      });
 
   </script>
 
