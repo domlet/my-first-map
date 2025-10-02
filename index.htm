@@ -29,7 +29,7 @@
 <body>
   <div id="map"></div>
   <script>
-    mapboxgl.accessToken = 'pk.eyJ1IjoiZG9tbGV0IiwiYSI6ImNsanp3a24xeDAxMjMzZGxpeDY3MWZpMXkifQ.4TIVDbum8xmIdzokCod3Ww';
+    mapboxgl.accessToken = 'pk.eyJ1IjoiZG9tbGV0IiwiYSI6ImNtZzVyeG1hYTA3cXEyaXE0Ymp6MHBsNDIifQ.PBPONoWC4rGjYQCPHtF-bw';
     const map = new mapboxgl.Map({
       container: 'map',
       /*
@@ -42,7 +42,7 @@
       Mapbox Streets: mapbox://styles/mapbox/streets-v12
       */
       style: 'mapbox://styles/mapbox/outdoors-v12',
-      center: [-122.19478557952917, 37.760922361917096],
+      center: [-121.403732, 40.492392],
       zoom: 10
     });
 
@@ -56,19 +56,18 @@
               'type': 'Feature',
               'geometry': {
                 'type': 'Point',
-                'coordinates': [-122.18557031191625, 37.760767862889395],
+                'coordinates': [-121.415061, 40.506229]
               },
               "properties": {
-                'name': "my first JOB",
-                'description': "I worked at Safeway",
-                'image': "img/robot.png",
+                'name': "my first popup",
+                'description': "I went camping here",
               }
             },
             {
               'type': 'Feature',
               'geometry': {
                 'type': 'Point',
-                'coordinates': [-122.19478557952917, 37.760922361917096],
+                'coordinates': [-121.505184, 40.488084]
               },
               "properties": {
                 'name': "my 2nd popup",
@@ -79,7 +78,7 @@
               'type': 'Feature',
               'geometry': {
                 'type': 'Point',
-                'coordinates': [-121.354465, 40.488737],
+                'coordinates': [-121.354465, 40.488737]
               },
               "properties": {
                 'name': "my 3rd popup",
@@ -89,7 +88,6 @@
           ]
         }
       });
-
       map.addLayer({
         'id': 'my-places',
         'type': 'circle',
@@ -118,6 +116,7 @@
             .addTo(map);
         }
       });
+    });
 
   </script>
 
